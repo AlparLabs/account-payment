@@ -10,6 +10,11 @@ _logger = logging.getLogger(__name__)
 # existen.
 OBSOLETE_VIEWS = (
     "l10n_ar_payment_bundle.report_payment_receipt_document",
+    # Sigue existiendo en 19.0, pero con el arch de 18.0 apunta al botón
+    # action_post_and_new que account_payment_pro ya no agrega. En el XML está
+    # después de view_account_payment_from_bundle_form, que al validarse la
+    # incluye y rompe. Se borra acá y se vuelve a crear al cargar el XML.
+    "l10n_ar_payment_bundle.view_account_payment_form",
 )
 
 
